@@ -43,7 +43,7 @@ public class Customer
 
 Setting the name of the customer of a sale would then be:
 ```
-var nextInstance = Sale.CustomerLens.Compose(Customer.NameLens).Set(oldInstance, newName);
+var nextInstance = Customer.NameLens.Compose(Sale.CustomerLens).Set(oldInstance, newName);
 ```
 
 #### Using pure c# without libraries
@@ -114,6 +114,6 @@ a.B.C.D.E += 1;
 and with lenses could be expressed as:
 
 ```c#
-var lens = A.BLens.Compose(B.CLens).Compose(C.DLens).Compose(D.ELens);
+var lens = D.ELens.Compose(C.DLens).Compose(B.CLens).Compose(A.BLens);
 var nextA= lens.Set(oldInstance, lens.Get(oldInstance)+1);
 ```

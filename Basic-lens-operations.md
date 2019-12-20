@@ -48,3 +48,24 @@ The basic operations are combine and compose.
     ```c#
     sale.Customer.Name = newName;
     ```
+
+- AndThen
+
+    Is the flipped version of Compose,
+
+    ```c#
+    Customer.NameLens.AndThen(Sale.CustomerLens)
+    ```
+
+    Gives you a lens that gets/sets both Name of the property Customer on the class Sale. Given that the static properties CustomerLens and NameLens are Customer and Name lenses for Sale and Customer.
+
+    This can be thought of as doing the following for mutable code:
+
+    ```c#
+    sale.Customer.Name = newName;
+    ```
+
+- View
+- Set
+- Over
+

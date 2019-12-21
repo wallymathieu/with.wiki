@@ -1,4 +1,4 @@
-Why would you choosing the lens abstraction?
+Why would you choose the lens abstraction?
 
 The answer is that it's to enable you to apply divide and conquer to your architecture. By using immutable classes to communicate with different parts, you can ensure that different parts of the system can't accidentally cause data changes. When dealing with immutable classes, there is research and work already done in order to answer the questions around working with immutable data.
 

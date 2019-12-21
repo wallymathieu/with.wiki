@@ -38,7 +38,8 @@ The basic operations are combine and compose.
 - Compose
 
     ```c#
-    Sale.CustomerLens.Compose(Customer.NameLens)
+
+    Customer.NameLens.AndThen(Sale.CustomerLens)
     ```
 
     Gives you a lens that gets/sets both Name of the property Customer on the class Sale. Given that the static properties CustomerLens and NameLens are Customer and Name lenses for Sale and Customer.
@@ -54,7 +55,7 @@ The basic operations are combine and compose.
     Is the flipped version of Compose,
 
     ```c#
-    Customer.NameLens.AndThen(Sale.CustomerLens)
+    Sale.CustomerLens.Compose(Customer.NameLens)
     ```
 
     Gives you a lens that gets/sets both Name of the property Customer on the class Sale. Given that the static properties CustomerLens and NameLens are Customer and Name lenses for Sale and Customer.
@@ -66,6 +67,41 @@ The basic operations are combine and compose.
     ```
 
 - View
+
+    Read value targeted by lens
+
+    ```c#
+    static DataLens<Sale,string> saleCustomerLens = Sale.CustomerLens.AndThen(Customer.NameLens);
+    ```
+    
+    ```c#
+    var customerName = saleCustomerLens.View(sale);
+    ```
+
+    Using property access:
+
+    ```c#
+    var customerName = sale.Customer.Name;
+    ```
+
+
 - Set
+
+    Set value targeted by lens
+
+    ```c#
+    static DataLens<Sale,string> saleCustomerLens = Sale.CustomerLens.AndThen(Customer.NameLens);
+    ```
+    
+    ```c#
+    var newInstanceOfSale = saleCustomerLens.Set(sale, "Tamika");
+    ```
+
+    Using mutable instances:
+
+    ```c#
+    sale.Customer.Name = "Tamika";
+    ```
+
 - Over
 

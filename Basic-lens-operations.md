@@ -105,3 +105,18 @@ The basic operations are combine and compose.
 
 - Over
 
+    Set value targeted by lens using function
+
+    ```c#
+    static DataLens<Sale,decimal> saleProductPriceLens = Sale.ProductLens.AndThen(Product.PriceLens);
+    ```
+    
+    ```c#
+    var discountedSale = saleProductPriceLens.Over(price=>price-discount, sale);
+    ```
+
+    Using mutable instances:
+
+    ```c#
+    sale.Product.Price -= discount;
+    ```
